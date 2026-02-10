@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Solana-inspired Dark Theme Palette */
+  --background: 260 30% 12%;      /* Deep violet background */
+  --foreground: 210 40% 98%;      /* Crisp white text */
+  
+  --primary: 271 100% 64%;        /* Solana Purple */
+  --primary-foreground: 210 40% 98%;
+  
+  --secondary: 155 89% 51%;       /* Solana Green */
+  --secondary-foreground: 155 50% 10%;
+  
+  --muted: 260 20% 18%;           /* Lighter violet for backgrounds */
+  --muted-foreground: 260 10% 70%;
+  
+  --accent: 155 89% 51%;          /* Green accent */
+  --accent-foreground: 155 50% 10%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 260 20% 25%;
+  --input: 260 20% 20%;
+  --ring: 271 100% 64%;
+
+  --radius: 0.75rem;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-background/60 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+  
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#9945FF] to-[#14F195];
+  }
+
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(var(--background), var(--background)) padding-box,
+                linear-gradient(to right, #9945FF, #14F195) border-box;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-muted/30;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-full hover:bg-muted-foreground/50 transition-colors;
+}
