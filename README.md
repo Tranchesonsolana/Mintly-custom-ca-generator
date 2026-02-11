@@ -26,7 +26,7 @@ Generate custom Solana contract addresses (vanity addresses) for token launches 
 
 ## Live Site
 
-[https://mintly.it.com](https://mintly.it.com/)
+[https://customca.fun](https://customca.fun/)
 
 ## Links
 
